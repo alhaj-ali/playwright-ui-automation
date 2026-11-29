@@ -1,22 +1,21 @@
 const {test, expect} = require ('@playwright/test');
 const {POManager} = require ('../../pages/POManager');
-const dataSet = JSON.parse(JSON.stringify(require('../../utils/TestDataManager')))
+const {dataSet} = require('../../utils/TestDataManager');
 
-for (const data of dataSet) {
-test(`Place_Order ${data.productName}`, async ({page})=>{
+test("Place_Order", async ({page})=>{
 const poManager = new POManager(page);
 
 
 const loginPage = poManager.getLoginPage();
 await loginPage.goTo()
-await loginPage.login(data.username, data.password);
+await loginPage.login(dataSet.cred.username, dataSet.cred.password);
 const dashboardPage = poManager.getDashboardPage();
-await dashboardPage.searchProductAddCart(data.productName);
+await dashboardPage.searchProductAddCart(dataSet.cred.productName);
 await dashboardPage.navigateToCart();
 
 
 await page.locator("ul.cartWrap.ng-star-inserted").first().waitFor();
-const bool = await page.locator(`h3:has-text('${data.productName}')`).isVisible();
+const bool = await page.locator(`h3:has-text('${dataSet.cred.productName}')`).isVisible();
 await expect(bool).toBeTruthy();
 await page.locator("text=Checkout").click();
 
@@ -55,7 +54,6 @@ await expect(orderId.includes(SumOrderId)).toBeTruthy();
 
 }
 )
-}
 
 test('@Webst Client App login', async ({ page }) => {
    //js file- Login js, DashboardPage
