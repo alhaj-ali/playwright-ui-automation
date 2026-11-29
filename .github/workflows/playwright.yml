@@ -29,7 +29,7 @@ jobs:
     - name: Create env file
       env:
         ENV_FILE: ${{ secrets.TEST_ENV_FILE }}
-      run: 
+      run: |
         mkdir -p env
         printf '%s' "$ENV_FILE" > env/.env.test
 
