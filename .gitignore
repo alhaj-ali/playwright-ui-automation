@@ -1,5 +1,7 @@
 
 # Playwright
+env/.env.test
+.env.*
 node_modules/
 /test-results/
 /playwright-report/

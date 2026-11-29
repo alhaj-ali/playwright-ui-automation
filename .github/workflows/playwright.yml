@@ -25,6 +25,12 @@ jobs:
         echo "Merged by: $MERGED_BY"
 
     - uses: actions/checkout@v4
+
+    - name: Create env file
+      env:
+        ENV_FILE: ${{ secrets.TEST_ENV_FILE }}
+      run: printf '%s' "$ENV_FILE" > env/.env.test
+
     - uses: actions/setup-node@v4
       with:
         node-version: lts/*
