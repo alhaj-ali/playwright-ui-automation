@@ -2,7 +2,7 @@ const {test, expect} = require ('@playwright/test');
 const {POManager} = require ('../../pages/POManager');
 const {dataSet} = require('../../utils/TestDataManager');
 
-test.only("Place_Order", async ({page})=>{
+test("Place_Order", async ({page})=>{
 const poManager = new POManager(page);
 
 
